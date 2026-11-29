@@ -10,6 +10,15 @@ Public privacy policy and contact information for **[Fawz](https://github.com/M-
 | Home | https://m-albasti.github.io/fawz-legal/ |
 | Support (App Store / Play) | https://m-albasti.github.io/fawz-legal/privacy-policy.html#contact |
 
+## Store listings
+
+Both apps are live. The marketing page and the privacy-policy contact section link to them.
+
+| Store | URL |
+|-------|-----|
+| App Store (Apple ID `6822364335`) | https://apps.apple.com/app/id6822364335 |
+| Google Play (`com.albasti.fawz`) | https://play.google.com/store/apps/details?id=com.albasti.fawz |
+
 Referenced from the app via `FAWZ_PRIVACY_POLICY_URL` in the main repo (`src/constants/appLegal.ts`). **Settings → Privacy policy** opens the policy; **Settings → Contact us** uses the same channels listed under `#contact` on this page.
 
 ## Contents

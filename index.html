@@ -161,11 +161,6 @@
           color: #f2f7f4;
         }
       }
-      .store-badge.muted {
-        opacity: 0.55;
-        pointer-events: none;
-        cursor: default;
-      }
       footer {
         text-align: center;
         margin-top: 1.5rem;
@@ -216,10 +211,22 @@
 
         <section class="stores" aria-labelledby="download-heading">
           <h2 id="download-heading">Download</h2>
-          <p>Mobile apps are rolling out on the App Store and Google Play.</p>
+          <p>Available now on the App Store and Google Play.</p>
           <div class="store-badges">
-            <span class="store-badge muted" title="Add your App Store link when live">App Store — coming soon</span>
-            <span class="store-badge muted" title="Add your Play Store link when live">Google Play — coming soon</span>
+            <a
+              class="store-badge"
+              href="https://apps.apple.com/app/id6822364335"
+              rel="noopener"
+              aria-label="Download Fawz on the App Store">
+              Download on the App Store
+            </a>
+            <a
+              class="store-badge"
+              href="https://play.google.com/store/apps/details?id=com.albasti.fawz"
+              rel="noopener"
+              aria-label="Get Fawz on Google Play">
+              Get it on Google Play
+            </a>
           </div>
           <p style="margin-top: 1rem; font-size: 0.85rem">
             Desktop companion for Windows and macOS — direct download when published.
