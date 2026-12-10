@@ -9,6 +9,7 @@ Public privacy policy, terms, and marketing page for **[Fawz](https://github.com
 | Home / marketing | https://m-albasti.github.io/fawz-legal/ |
 | Privacy policy | https://m-albasti.github.io/fawz-legal/privacy-policy.html |
 | Terms & Conditions (sign-up) | https://m-albasti.github.io/fawz-legal/terms.html |
+| Delete account (no app required) | https://m-albasti.github.io/fawz-legal/delete-account.html |
 | Support (App Store / Play) | https://m-albasti.github.io/fawz-legal/privacy-policy.html#contact |
 
 ## Store listings
@@ -26,6 +27,7 @@ Referenced from the app via `src/constants/appLegal.ts`: `FAWZ_PRIVACY_POLICY_UR
 
 - **`privacy-policy.html`** — English and Arabic policy (optional account, sync, Fajr wake-ups, diagnostics, providers, deletion); light/dark styling via `prefers-color-scheme`
 - **`terms.html`** — English and Arabic Terms & Conditions accepted at sign-up
+- **`delete-account.html`** — public account-deletion instructions (in-app + email); the URL for Play Data safety
 - **`index.html`** — marketing page with the current feature list and store links
 - **`fawz-brand.png`** — logo used by the marketing page
 

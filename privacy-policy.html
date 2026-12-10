@@ -134,13 +134,27 @@
             tasbih progress, coins, adhkar preferences) and the terms version you accepted. This data
             is stored in our Supabase project in the European Union (eu-central-1). We use it only to
             sign you in, sync your data, and show your profile; we do not send marketing email or use
-            it for advertising. Sign-in sessions use short-lived access tokens stored securely on your
-            device.
+            it for advertising. Sign-in sessions are stored in an encrypted on-device store whose key
+            lives in the OS keychain/keystore; the access token is short-lived and the refresh token
+            stays until you sign out or delete the account.
           </li>
           <li>
             <strong>Family Fajr wake-ups (optional):</strong> Pairing uses a short code that links two
-            accounts. The app stores the device push token (FCM/HMS) and the pair so the wake-up you
-            request can be delivered; the note you attach is shown only to the paired receiver.
+            accounts. The app stores the device push token (FCM/HMS), platform, timezone, city,
+            country and the receiver's Fajr time, plus the pair, so the wake-up you request can be
+            delivered; the note you attach is shown only to the paired receiver.
+          </li>
+          <li>
+            <strong>Anonymous backend identity (wake-ups only):</strong> if you enable wake-ups or
+            pairing without creating an account, Supabase creates an anonymous user id for this install
+            to own the device token and pair. It has no email, name or profile photo, and can be removed
+            with <strong>Delete online data</strong>.
+          </li>
+          <li>
+            <strong>Prayer-time cache:</strong> to share one monthly calendar across users, the app sends
+            your coordinates rounded to two decimals (or the city and country you chose) and the
+            timezone to our Supabase Edge Function. The function stores the month for up to 30 days; it
+            cannot identify you from that data.
           </li>
           <li>
             <strong>Profile photo (optional):</strong> The photo is resized on your device and, if you
@@ -159,8 +173,12 @@
             services (for example Aladhan, mp3quran.net, IslamHouse, Hadislam, HadeethEnc, QuranEnc,
             Risala, Byenah, Mofeed, QDC tafsir, Quranpedia, UmmahAPI, Islamic.app), resolves places
             with Google Maps, Huawei Maps, or OpenStreetMap/Photon/Nominatim where applicable, and
-            uses the YouTube Data API for scholar channels and reels. It may open allow-listed web
-            pages for library and scholar content inside a restricted browser.
+            uses the YouTube Data API for scholar channels and reels. The optional acoustic recitation
+            model and its reference file are downloaded from <strong>tilawa.dev</strong> after you
+            confirm the download. Speech recognition itself may be provided by Google (Android) or
+            Apple (iOS) and, depending on the device and its offline models, audio may be processed on
+            their servers. It may open allow-listed web pages for library and scholar content inside a
+            restricted browser.
           </li>
           <li>
             <strong>Downloads and caches:</strong> Optional offline Quran audio, documents, and model
@@ -180,10 +198,11 @@
         <h2>Third-party services</h2>
         <p>
           Depending on platform and features, data may be processed by Google (Firebase
-          Analytics/Crashlytics/Messaging, Maps, YouTube Data API), Huawei (HMS
-          Push/Map/Remote Configuration/Analytics on AppGallery builds), Supabase (authentication,
-          database, storage, Edge Functions), Sentry, Expo (Over-the-Air updates, Expo Observe),
-          OpenStreetMap/Photon/Nominatim (place search), and the content providers you access in the
+          Analytics/Crashlytics/Messaging, Maps, YouTube Data API, and the Android speech recognizer),
+          Apple (iOS speech recognition), Huawei (HMS Push/Map/Remote Configuration/Analytics on
+          AppGallery builds), Supabase (authentication, database, storage, Edge Functions),
+          Sentry, Expo (Over-the-Air updates, Expo Observe), OpenStreetMap/Photon/Nominatim (place
+          search), tilawa.dev (recitation model download), and the content providers you access in the
           app. Their privacy policies apply to data they process on our behalf or as independent
           controllers.
         </p>
@@ -206,10 +225,11 @@
         <h2>Your rights</h2>
         <p>
           You can edit or delete your account data at any time from <strong>Settings → Account</strong>
-          (delete account permanently removes the account, profile, photo, and synced data). You may
-          also contact us with questions about this policy, to request a copy of your account data,
-          or to request deletion of support correspondence you sent us. See
-          <a href="#contact">Contact</a> below.
+          (delete account permanently removes the account, profile, photo, and synced data). Guests can
+          use <strong>Delete online data</strong> on the same screen. Without the app, use the public
+          <a href="delete-account.html">account deletion page</a>. You may also contact us with
+          questions about this policy, to request a copy of your account data, or to request deletion
+          of support correspondence you sent us. See <a href="#contact">Contact</a> below.
         </p>
 
         <h2>Changes</h2>
@@ -249,8 +269,9 @@
             والملاحظات والصفحات المعلَّمة وسجل العبادات وتقدم الختمة والتسبيح والعملات وتفضيلات
             الأذكار) وإصدار الشروط الذي وافقت عليه. تُخزَّن هذه البيانات في مشروع Supabase داخل
             الاتحاد الأوروبي (eu-central-1)، ولا تُستخدم إلا لتسجيل دخولك ومزامنة بياناتك وعرض
-            ملفك؛ ولا نرسل بريدًا تسويقيًا ولا نستخدمها للإعلانات. وتُستخدم رموز جلسة قصيرة العمر
-            محفوظة بأمان على جهازك.
+            ملفك؛ ولا نرسل بريدًا تسويقيًا ولا نستخدمها للإعلانات. وتُحفظ الجلسة في مخزن مشفَّر على
+            جهازك مفتاحه في خزنة النظام (Keychain/Keystore)؛ رمز الوصول قصير العمر ورمز التجديد يبقى
+            حتى تسجيل الخروج أو حذف الحساب.
           </li>
           <li>
             <strong>صورة الملف الشخصي (اختياري):</strong> تُصغَّر الصورة على جهازك، وإذا كنت مسجّلًا
@@ -259,8 +280,20 @@
           </li>
           <li>
             <strong>تنبيهات الفجر العائلية (اختياري):</strong> يتم الاقتران برمز قصير يربط حسابين،
-            ويحفظ التطبيق رمز إشعار الجهاز (FCM/HMS) والاقتران لتسليم التنبيه الذي تطلبه، ولا تظهر
-            الملاحظة التي تكتبها إلا للمستقبِل المقترن.
+            ويحفظ التطبيق رمز إشعار الجهاز (FCM/HMS) والمنصة والمنطقة الزمنية والمدينة والدولة ووقت
+            فجر المستقبِل والاقتران لتسليم التنبيه الذي تطلبه، ولا تظهر الملاحظة التي تكتبها إلا
+            للمستقبِل المقترن.
+          </li>
+          <li>
+            <strong>هوية خلفية مجهولة (لتنبيهات الفجر فقط):</strong> إذا فعّلت تنبيهات الفجر أو
+            الاقتران دون إنشاء حساب، ينشئ Supabase معرّف مستخدم مجهولًا لهذا الجهاز ليملك رمز الإشعار
+            والاقتران. لا يحتوي على بريد أو اسم أو صورة، ويمكن حذفه بزر
+            <strong>حذف البيانات على الإنترنت</strong>.
+          </li>
+          <li>
+            <strong>ذاكرة أوقات الصلاة:</strong> لمشاركة تقويم شهري واحد بين المستخدمين يرسل التطبيق
+            إحداثياتك مقرّبة إلى خانتين عشريتين (أو المدينة والدولة التي اخترتها) والمنطقة الزمنية
+            إلى دالة Supabase. تُحفظ بيانات الشهر حتى ٣٠ يومًا، ولا يمكن التعرف عليك من خلالها.
           </li>
           <li>
             <strong>التشخيص والاستخدام:</strong> على الجوال قد تُرسَل بيانات الأعطال والأداء إلى
@@ -274,7 +307,10 @@
             وmp3quran.net وIslamHouse وHadislam وHadeethEnc وQuranEnc وRisala وByenah وMofeed
             وتفسير QDC وQuranpedia وUmmahAPI وIslamic.app)، وتحديد الأماكن عبر Google Maps أو
             Huawei Maps أو OpenStreetMap/Photon/Nominatim حسب المنصة، واستخدام YouTube Data API
-            لقنوات العلماء والمقاطع. وقد يفتح التطبيق صفحات مسموحة للمكتبة والعلماء داخل متصفح مقيّد.
+            لقنوات العلماء والمقاطع. ويُنزَّل نموذج التلاوة الصوتي الاختياري وملف مرجعه من
+            <strong>tilawa.dev</strong> بعد موافقتك على التنزيل. أما التعرف على الكلام فقد يوفره
+            Google (أندرويد) أو Apple (iOS)، وحسب الجهاز ونماذجه دون الاتصال قد تُعالَج الصوتيات على
+            خوادمهم. وقد يفتح التطبيق صفحات مسموحة للمكتبة والعلماء داخل متصفح مقيّد.
           </li>
           <li>
             <strong>التنزيلات والذاكرة المؤقتة:</strong> تُخزَّن ملفات القرآن الصوتية والمستندات
@@ -293,10 +329,11 @@
         <h2>خدمات الأطراف الأخرى</h2>
         <p>
           حسب المنصة والميزات، قد تُعالَج البيانات بواسطة Google (Firebase Analytics/Crashlytics/
-          Messaging وMaps وYouTube Data API)، وHuawei (HMS Push/Map/Remote Configuration/Analytics
-          في إصدارات AppGallery)، وSupabase (المصادقة وقاعدة البيانات والتخزين وEdge Functions)،
-          وSentry، وExpo (تحديثات OTA وExpo Observe)، وOpenStreetMap/Photon/Nominatim (البحث عن
-          الأماكن)، ومزوّدي المحتوى الذين تصل إليهم داخل التطبيق. تنطبق سياسات خصوصية هؤلاء على
+          Messaging وMaps وYouTube Data API ومحرك التعرف على الكلام في أندرويد)، وApple (التعرف على
+          الكلام في iOS)، وHuawei (HMS Push/Map/Remote Configuration/Analytics في إصدارات
+          AppGallery)، وSupabase (المصادقة وقاعدة البيانات والتخزين وEdge Functions)، وSentry،
+          وExpo (تحديثات OTA وExpo Observe)، وOpenStreetMap/Photon/Nominatim (البحث عن الأماكن)،
+          وtilawa.dev (تنزيل نموذج التلاوة)، ومزوّدي المحتوى الذين تصل إليهم داخل التطبيق. تنطبق سياسات خصوصية هؤلاء على
           البيانات التي يعالجونها نيابة عنا أو بصفتهم جهات تحكم مستقلة.
         </p>
 
@@ -304,8 +341,10 @@
         <p>
           تبقى التفضيلات والتنزيلات على جهازك حتى تحذف التطبيق أو تمسح بياناته أو تستخدم أدوات
           التخزين. تُحفظ بيانات الحساب ما دام الحساب قائمًا؛ وحذف الحساب من <strong>الإعدادات ←
-          الحساب</strong> يزيل الملف الشخصي والصورة والبيانات المزامنة فورًا. وتُحفظ بيانات الأعطال
-          والتحليلات المجمّعة وفق سياسة كل مزوّد دون ربطها بحسابك.
+          الحساب</strong> يزيل الملف الشخصي والصورة والبيانات المزامنة فورًا. ويمكن للزائر استخدام
+          <strong>حذف البيانات على الإنترنت</strong> من الشاشة نفسها. وإذا لم يعد لديك التطبيق فاستخدم
+          <a href="delete-account.html">صفحة حذف الحساب</a> العامة. وتُحفظ بيانات الأعطال والتحليلات
+          المجمّعة وفق سياسة كل مزوّد دون ربطها بحسابك.
         </p>
         <p>
           للأسئلة أو طلبات الخصوصية، أو لطلب نسخة من بيانات حسابك أو حذف مراسلات الدعم، راجع قسم
