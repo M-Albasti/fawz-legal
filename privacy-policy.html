@@ -101,9 +101,10 @@
       <section id="english" lang="en">
         <h2>Summary</h2>
         <p>
-          Fawz is an Islamic companion app (mobile and desktop) for Quran reading, prayer times,
-          adhkar, hadith, and related educational features. We do not sell your personal
-          information. Fawz does not require an account to use core features.
+          Fawz is an Islamic companion app (mobile, watch and desktop) for Quran reading, prayer
+          times, adhkar, hadith, and related educational features. We do not sell your personal
+          information. Fawz does not require an account to use core features; an optional account
+          only syncs the data you choose and can be deleted in the app at any time.
         </p>
 
         <h2>Information we process</h2>
@@ -115,22 +116,31 @@
           </li>
           <li>
             <strong>Microphone and speech (optional, mobile):</strong> Used only in recitation
-            practice to compare your recitation to Quranic text. Processing is intended to stay on
-            your device where the platform allows.
+            practice and Tilawa memorization tracking to compare your recitation to Quranic text.
+            Recognition runs on your device where the platform provides an on-device recognizer;
+            Fawz does not save or upload an audio recording.
           </li>
           <li>
-            <strong>Notifications:</strong> Local schedules for adhan, prayer, and adhkar reminders.
-            On mobile, optional push notifications may use Firebase Cloud Messaging (device token).
-            On desktop, reminders use your operating system’s native notifications only (no FCM).
+            <strong>Notifications:</strong> Local schedules for adhan, prayer, adhkar, and family
+            wake-ups. On mobile, optional push notifications use Firebase Cloud Messaging (device
+            token), or Huawei Push Kit on AppGallery/HMS devices. On desktop, reminders use your
+            operating system’s native notifications only (no FCM).
           </li>
           <li>
             <strong>Optional account:</strong> You can use Fawz without an account. If you choose to
             create one, we store your email address, a password hash (managed by Supabase Auth), and
             the profile fields you provide (name, phone number, profile photo) plus the app data you
             ask us to sync (Quran and hadith bookmarks, notes, marked pages, worship log, khatmah and
-            tasbih progress, coins, adhkar preferences). This data is stored in our Supabase project
-            in the European Union (eu-central-1) and is used only to sign you in and restore your data
-            on your devices.
+            tasbih progress, coins, adhkar preferences) and the terms version you accepted. This data
+            is stored in our Supabase project in the European Union (eu-central-1). We use it only to
+            sign you in, sync your data, and show your profile; we do not send marketing email or use
+            it for advertising. Sign-in sessions use short-lived access tokens stored securely on your
+            device.
+          </li>
+          <li>
+            <strong>Family Fajr wake-ups (optional):</strong> Pairing uses a short code that links two
+            accounts. The app stores the device push token (FCM/HMS) and the pair so the wake-up you
+            request can be delivered; the note you attach is shown only to the paired receiver.
           </li>
           <li>
             <strong>Profile photo (optional):</strong> The photo is resized on your device and, if you
@@ -138,15 +148,19 @@
             Anyone with the exact link can view the image, so avoid sensitive photos.
           </li>
           <li>
-            <strong>Diagnostics and usage:</strong> On mobile, crash and performance data may be sent
-            to Sentry and Firebase Crashlytics; product analytics may be collected via Firebase
-            Analytics. Desktop builds do not include the same mobile Firebase/Sentry SDKs unless
-            stated in a future release.
+            <strong>Diagnostics and usage:</strong> On mobile, crash/error and performance data may
+            be sent to Sentry and Firebase Crashlytics; product analytics may be collected via
+            Firebase Analytics; and, on EAS builds, startup/navigation timings and error groups via
+            Expo Observe. Expo Updates may check for JavaScript updates. Desktop builds do not include
+            the same mobile Firebase/Sentry/Observe SDKs unless stated in a future release.
           </li>
           <li>
             <strong>Network:</strong> The app loads religious content from documented public APIs and
-            services (for example Aladhan, mp3quran.net, IslamHouse, hadith databases) and may open
-            allow-listed web pages for library and scholar content inside a restricted browser.
+            services (for example Aladhan, mp3quran.net, IslamHouse, Hadislam, HadeethEnc, QuranEnc,
+            Risala, Byenah, Mofeed, QDC tafsir, Quranpedia, UmmahAPI, Islamic.app), resolves places
+            with Google Maps, Huawei Maps, or OpenStreetMap/Photon/Nominatim where applicable, and
+            uses the YouTube Data API for scholar channels and reels. It may open allow-listed web
+            pages for library and scholar content inside a restricted browser.
           </li>
           <li>
             <strong>Downloads and caches:</strong> Optional offline Quran audio, documents, and model
@@ -165,10 +179,13 @@
 
         <h2>Third-party services</h2>
         <p>
-          Depending on platform and features, data may be processed by Google (Firebase, Maps, YouTube
-          Data API where enabled), Sentry, Expo (over-the-air updates on mobile), and the content
-          providers you access in the app. Their privacy policies apply to data they process on our
-          behalf or as independent controllers.
+          Depending on platform and features, data may be processed by Google (Firebase
+          Analytics/Crashlytics/Messaging, Maps, YouTube Data API), Huawei (HMS
+          Push/Map/Remote Configuration/Analytics on AppGallery builds), Supabase (authentication,
+          database, storage, Edge Functions), Sentry, Expo (Over-the-Air updates, Expo Observe),
+          OpenStreetMap/Photon/Nominatim (place search), and the content providers you access in the
+          app. Their privacy policies apply to data they process on our behalf or as independent
+          controllers.
         </p>
 
         <h2>Children</h2>
@@ -182,16 +199,17 @@
           Preferences and downloads remain on your device until you uninstall the app, clear app data,
           or use in-app storage tools. Account data is kept while the account exists; deleting the
           account in the app removes the profile, the synced snapshot, and the profile photo
-          immediately. Server-side logs held by our processors are retained according to their
-          policies.
+          immediately. Aggregated crash/analytics data is retained according to each processor’s
+          policy and is not linked to your account.
         </p>
 
         <h2>Your rights</h2>
         <p>
           You can edit or delete your account data at any time from <strong>Settings → Account</strong>
           (delete account permanently removes the account, profile, photo, and synced data). You may
-          also contact us with questions about this policy or to request deletion of support
-          correspondence you sent us. See <a href="#contact">Contact</a> below.
+          also contact us with questions about this policy, to request a copy of your account data,
+          or to request deletion of support correspondence you sent us. See
+          <a href="#contact">Contact</a> below.
         </p>
 
         <h2>Changes</h2>
@@ -215,23 +233,52 @@
             على الخريطة عند منح الإذن.
           </li>
           <li>
-            <strong>الميكروفون والكلام (اختياري، الجوال):</strong> لممارسة التلاوة ومقارنتها مع نص
-            القرآن.
+            <strong>الميكروفون والكلام (اختياري، الجوال):</strong> لممارسة التلاوة ومتابعة الحفظ
+            (تلاوة) ومقارنتها مع نص القرآن. يجري التعرف على الكلام على جهازك حين يوفر النظام ذلك،
+            ولا يحفظ فوز التسجيل الصوتي ولا يرفعه.
           </li>
           <li>
-            <strong>الإشعارات:</strong> تذكيرات محلية؛ وعلى الجوال إشعارات دفع اختيارية عبر Firebase.
-            على سطح المكتب إشعارات النظام فقط.
+            <strong>الإشعارات:</strong> تذكيرات محلية للأذان والصلاة والأذكار وتنبيهات الأهل؛ وعلى
+            الجوال إشعارات دفع اختيارية عبر Firebase أو Huawei Push على أجهزة AppGallery. على سطح
+            المكتب إشعارات النظام فقط.
           </li>
           <li>
-            <strong>صورة الملف الشخصي (اختياري):</strong> تُخزَّن على جهازك.
+            <strong>حساب اختياري:</strong> يمكنك استخدام فوز دون حساب. وإذا أنشأت حسابًا نحفظ بريدك
+            الإلكتروني وبصمة مشفَّرة لكلمة المرور (تديرها Supabase Auth) وبيانات الملف التي تقدمها
+            (الاسم ورقم الجوال والصورة) والبيانات التي تطلب مزامنتها (مفضلة القرآن والحديث
+            والملاحظات والصفحات المعلَّمة وسجل العبادات وتقدم الختمة والتسبيح والعملات وتفضيلات
+            الأذكار) وإصدار الشروط الذي وافقت عليه. تُخزَّن هذه البيانات في مشروع Supabase داخل
+            الاتحاد الأوروبي (eu-central-1)، ولا تُستخدم إلا لتسجيل دخولك ومزامنة بياناتك وعرض
+            ملفك؛ ولا نرسل بريدًا تسويقيًا ولا نستخدمها للإعلانات. وتُستخدم رموز جلسة قصيرة العمر
+            محفوظة بأمان على جهازك.
           </li>
           <li>
-            <strong>التشخيص والاستخدام:</strong> على الجوال قد تُرسَل بيانات الأعطال إلى Sentry و
-            Crashlytics وتحليلات Firebase.
+            <strong>صورة الملف الشخصي (اختياري):</strong> تُصغَّر الصورة على جهازك، وإذا كنت مسجّلًا
+            تُرفَع إلى مساحة تخزين عامة يحتوي رابطها على معرّف حسابك. من يملك الرابط الدقيق يمكنه
+            رؤية الصورة، لذا تجنّب الصور الحساسة.
           </li>
           <li>
-            <strong>الشبكة:</strong> تحميل محتوى من APIs ومصادر موثقة وصفحات مسموحة للمكتبة
-            والعلماء.
+            <strong>تنبيهات الفجر العائلية (اختياري):</strong> يتم الاقتران برمز قصير يربط حسابين،
+            ويحفظ التطبيق رمز إشعار الجهاز (FCM/HMS) والاقتران لتسليم التنبيه الذي تطلبه، ولا تظهر
+            الملاحظة التي تكتبها إلا للمستقبِل المقترن.
+          </li>
+          <li>
+            <strong>التشخيص والاستخدام:</strong> على الجوال قد تُرسَل بيانات الأعطال والأداء إلى
+            Sentry وCrashlytics، وقد تُجمَع تحليلات الاستخدام عبر Firebase Analytics، وعلى إصدارات
+            EAS تُرسَل أزمنة بدء التشغيل والتنقل ومجموعات الأخطاء عبر Expo Observe، وقد يتحقق Expo
+            Updates من تحديثات JavaScript. لا تتضمن نسخة سطح المكتب حزم Firebase/Sentry/Observe نفسها
+            إلا إذا ذُكر خلاف ذلك في إصدار لاحق.
+          </li>
+          <li>
+            <strong>الشبكة:</strong> تحميل محتوى ديني من واجهات ومصادر موثقة (مثل Aladhan
+            وmp3quran.net وIslamHouse وHadislam وHadeethEnc وQuranEnc وRisala وByenah وMofeed
+            وتفسير QDC وQuranpedia وUmmahAPI وIslamic.app)، وتحديد الأماكن عبر Google Maps أو
+            Huawei Maps أو OpenStreetMap/Photon/Nominatim حسب المنصة، واستخدام YouTube Data API
+            لقنوات العلماء والمقاطع. وقد يفتح التطبيق صفحات مسموحة للمكتبة والعلماء داخل متصفح مقيّد.
+          </li>
+          <li>
+            <strong>التنزيلات والذاكرة المؤقتة:</strong> تُخزَّن ملفات القرآن الصوتية والمستندات
+            والنماذج الاختيارية على جهازك، ويمكنك مراجعتها ومسحها من إعدادات التطبيق.
           </li>
         </ul>
 
@@ -243,9 +290,26 @@
           <li>لا بيع لبياناتك لوسطاء البيانات.</li>
         </ul>
 
-        <h2>التواصل والحقوق</h2>
+        <h2>خدمات الأطراف الأخرى</h2>
         <p>
-          للأسئلة أو طلبات الخصوصية راجع قسم <a href="#contact">التواصل</a> أدناه.
+          حسب المنصة والميزات، قد تُعالَج البيانات بواسطة Google (Firebase Analytics/Crashlytics/
+          Messaging وMaps وYouTube Data API)، وHuawei (HMS Push/Map/Remote Configuration/Analytics
+          في إصدارات AppGallery)، وSupabase (المصادقة وقاعدة البيانات والتخزين وEdge Functions)،
+          وSentry، وExpo (تحديثات OTA وExpo Observe)، وOpenStreetMap/Photon/Nominatim (البحث عن
+          الأماكن)، ومزوّدي المحتوى الذين تصل إليهم داخل التطبيق. تنطبق سياسات خصوصية هؤلاء على
+          البيانات التي يعالجونها نيابة عنا أو بصفتهم جهات تحكم مستقلة.
+        </p>
+
+        <h2>الاحتفاظ والحقوق</h2>
+        <p>
+          تبقى التفضيلات والتنزيلات على جهازك حتى تحذف التطبيق أو تمسح بياناته أو تستخدم أدوات
+          التخزين. تُحفظ بيانات الحساب ما دام الحساب قائمًا؛ وحذف الحساب من <strong>الإعدادات ←
+          الحساب</strong> يزيل الملف الشخصي والصورة والبيانات المزامنة فورًا. وتُحفظ بيانات الأعطال
+          والتحليلات المجمّعة وفق سياسة كل مزوّد دون ربطها بحسابك.
+        </p>
+        <p>
+          للأسئلة أو طلبات الخصوصية، أو لطلب نسخة من بيانات حسابك أو حذف مراسلات الدعم، راجع قسم
+          <a href="#contact">التواصل</a> أدناه.
         </p>
       </section>
 

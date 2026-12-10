@@ -1,13 +1,14 @@
 # Fawz legal (GitHub Pages)
 
-Public privacy policy and contact information for **[Fawz](https://github.com/M-Albasti/Fawz)** — Islamic companion app (iOS, Android, desktop).
+Public privacy policy, terms, and marketing page for **[Fawz](https://github.com/M-Albasti/Fawz)** — Islamic companion app (iOS, Android, watch, car, desktop). Fawz works as a guest; the optional account only syncs the data you choose and can be deleted in-app.
 
 ## Live site
 
 | Page | URL |
 |------|-----|
+| Home / marketing | https://m-albasti.github.io/fawz-legal/ |
 | Privacy policy | https://m-albasti.github.io/fawz-legal/privacy-policy.html |
-| Home | https://m-albasti.github.io/fawz-legal/ |
+| Terms & Conditions (sign-up) | https://m-albasti.github.io/fawz-legal/terms.html |
 | Support (App Store / Play) | https://m-albasti.github.io/fawz-legal/privacy-policy.html#contact |
 
 ## Store listings
@@ -19,12 +20,14 @@ Both apps are live. The marketing page and the privacy-policy contact section li
 | App Store (Apple ID `6822364335`) | https://apps.apple.com/app/id6822364335 |
 | Google Play (`com.albasti.fawz`) | https://play.google.com/store/apps/details?id=com.albasti.fawz |
 
-Referenced from the app via `FAWZ_PRIVACY_POLICY_URL` in the main repo (`src/constants/appLegal.ts`). **Settings → Privacy policy** opens the policy; **Settings → Contact us** uses the same channels listed under `#contact` on this page.
+Referenced from the app via `src/constants/appLegal.ts`: `FAWZ_PRIVACY_POLICY_URL`, `FAWZ_TERMS_URL` (required by the optional-account sign-up) and `FAWZ_TERMS_VERSION`. **Settings → Privacy policy** opens the policy; **Settings → Contact us** uses the same channels listed under `#contact` on this page.
 
 ## Contents
 
-- **`privacy-policy.html`** — English and Arabic policy; light/dark styling via `prefers-color-scheme`
-- **`index.html`** — redirects to the privacy policy
+- **`privacy-policy.html`** — English and Arabic policy (optional account, sync, Fajr wake-ups, diagnostics, providers, deletion); light/dark styling via `prefers-color-scheme`
+- **`terms.html`** — English and Arabic Terms & Conditions accepted at sign-up
+- **`index.html`** — marketing page with the current feature list and store links
+- **`fawz-brand.png`** — logo used by the marketing page
 
 ## Deployment
 
@@ -37,7 +40,7 @@ Push to `main` to update the live site (allow a few minutes for propagation).
 
 ## Editing
 
-Policy changes are usually made in the main app repo under `legal/privacy-policy.html`, then copied here and pushed to `main`. Keep both copies aligned.
+Legal pages are edited in the main app repo under `legal/` (privacy policy, terms, marketing page, README) and copied here before pushing to `main`. Keep both copies aligned. Bump `FAWZ_TERMS_VERSION` and the policy date when the text changes.
 
 See also:
 
